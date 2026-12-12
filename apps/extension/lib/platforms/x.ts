@@ -145,7 +145,7 @@ export function readTimelinePage(
 	let cursor: string | null = null;
 
 	for (const entry of entries) {
-		const entryId = String(entry?.entryId ?? "");
+		const entryId = String(entry?.entryId ?? entry?.entry_id ?? "");
 		if (entryId.startsWith(shape.cursorPrefix)) {
 			const value = entry?.content?.value;
 			if (!cursor && typeof value === "string" && value.length > 0) {
