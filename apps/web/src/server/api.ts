@@ -559,8 +559,8 @@ const EXTENSION_SOURCE_DETAILS: Record<
 		// catalogue's mode comes from the canonical capability importMode.
 		mode: "page",
 		host: "x.com",
-		operation: "Bookmarks",
-		variables: { count: 100, includePromotedContent: false },
+		operation: "BookmarkTimeline",
+		variables: { count: 40 },
 		cursorPrefix: "cursor-bottom",
 		entryPrefix: "tweet-",
 		pageLimit: 40,
