@@ -18,7 +18,7 @@
     {
       "binding": "DB",
       "database_name": "anansi-db",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "6a4817bb-876d-4aec-8770-ab61c2e24023",
       "migrations_dir": "packages/db/drizzle",
       "migrations_table": "d1_migrations"
     }
