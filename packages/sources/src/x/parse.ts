@@ -269,16 +269,28 @@ export function parseBookmarksPage(raw: unknown, ctx: ParseContext): ParseResult
   let skipped = 0;
 
   for (const entry of entriesOf(raw)) {
-    const id: string = entry?.entryId ?? "";
+    const id = String(entry?.entryId ?? entry?.entry_id ?? "");
 
     if (id.startsWith("cursor-bottom")) {
-      cursor = entry?.content?.value ?? null;
+      cursor =
+        entry?.content?.value ??
+        entry?.content?.content?.value ??
+        null;
       continue;
     }
+
     if (!id.startsWith("tweet-")) continue;
 
-    const result = entry?.content?.itemContent?.tweet_results?.result;
-    const item = normalizeTweet(result, entry?.sortIndex, ctx);
+    const result =
+      entry?.content?.itemContent?.tweet_results?.result ??
+      entry?.content?.content?.tweet_results?.result;
+
+    const item = normalizeTweet(
+      result,
+      entry?.sortIndex ?? entry?.sort_index,
+      ctx,
+    );
+
     if (item) items.push(item);
     else skipped++;
   }
